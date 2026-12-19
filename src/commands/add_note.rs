@@ -26,7 +26,7 @@ pub fn process_add_note(args: &AddNoteArgs, db: &mut storage::Storage) -> Result
     let editor =
         std::env::var("EDITOR").map_err(|_| eyre!("EDITOR environment variable is not set"))?;
 
-    let temp_file = tempfile::NamedTempFile::new()?;
+    let temp_file = tempfile::NamedTempFile::with_suffix(".md")?;
     let status = launch_editor(&editor, temp_file.path())?;
     if !status.success() {
         return Err(eyre!("Editor exited with status {}", status));
