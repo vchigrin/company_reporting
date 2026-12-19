@@ -2,6 +2,7 @@ pub mod help_dialog;
 pub mod interactive_lines_editor;
 mod keys_combo_box;
 mod line_edit_dialog;
+pub mod markdown_screen;
 use ratatui::layout::Rect;
 
 fn centered_popup_rect(area: Rect, h: u16, v: u16) -> Rect {
